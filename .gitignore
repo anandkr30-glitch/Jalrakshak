@@ -1,0 +1,31 @@
+# Node modules
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Production build outputs
+dist/
+client/dist/
+server/dist/
+build/
+
+# Environment variables & secrets
+.env
+server/.env
+client/.env
+*.env.local
+
+# Database files
+*.db
+*.db-journal
+server/jalrakshak.db
+
+# System & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

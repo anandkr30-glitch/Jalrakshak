@@ -1,0 +1,16 @@
+{
+  "short_name": "JalRakshak",
+  "name": "JalRakshak Flood Early-Warning Network",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0b132b",
+  "theme_color": "#1c2541",
+  "display": "standalone",
+  "orientation": "portrait"
+}
