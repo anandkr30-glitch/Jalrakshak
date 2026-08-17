@@ -30,6 +30,16 @@ async function startServer() {
         await seed();
     }
 
+    app.get('/', (req, res) => {
+        res.json({
+            status: 'online',
+            service: 'JalRakshak Flood Early-Warning API Server',
+            version: '1.0.0',
+            health: '/health',
+            api: '/api/v1'
+        });
+    });
+
     app.get('/health', (req, res) => {
         res.json({ status: 'ok', service: 'JalRakshak API', timestamp: new Date().toISOString() });
     });
