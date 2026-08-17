@@ -538,6 +538,13 @@ export async function submitSosReport(req: Request, res: Response) {
 
         console.log(`[SOS Rescue Alert] Emergency rescue requested by ${data.name} (${data.phone}) at ${data.location_name} [${data.flood_depth}]`);
 
+        // Dispatch instant SMS to Official Emergency Control Room
+        const controlRoomPhone = process.env.EMERGENCY_DISASTER_PHONE || '+919876543210';
+        const sosSmsMsg = `🚨 EMERGENCY RESCUE SOS! Citizen: ${data.name} (${data.phone}), Location: ${data.location_name}, Flood Depth: ${data.flood_depth}. GPS: ${data.latitude}, ${data.longitude}. Please dispatch rescue!`;
+        AlertService.sendSmsAlert(controlRoomPhone, sosSmsMsg).catch(err => {
+            console.error('[SOS SMS Dispatch Error]', err);
+        });
+
         return res.json({
             status: 'success',
             message: 'Emergency SOS Rescue Request broadcasted to Disaster Control Room & NDRF/SDRF units!',
