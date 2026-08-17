@@ -17,11 +17,28 @@ export async function initDatabaseAsync(): Promise<SqlJsDatabase> {
         rawDb = new SQL.Database();
     }
 
-    const schemaPath = path.resolve(__dirname, 'schema.sql');
-    if (fs.existsSync(schemaPath)) {
-        const schemaSql = fs.readFileSync(schemaPath, 'utf-8');
+    const possiblePaths = [
+        path.resolve(__dirname, 'schema.sql'),
+        path.resolve(__dirname, '../../src/db/schema.sql'),
+        path.resolve(process.cwd(), 'src/db/schema.sql'),
+        path.resolve(process.cwd(), 'server/src/db/schema.sql'),
+        path.resolve(process.cwd(), 'db/schema.sql')
+    ];
+
+    let schemaSql = '';
+    for (const p of possiblePaths) {
+        if (fs.existsSync(p)) {
+            schemaSql = fs.readFileSync(p, 'utf-8');
+            console.log(`[Database] Loaded schema.sql from: ${p}`);
+            break;
+        }
+    }
+
+    if (schemaSql) {
         rawDb.exec(schemaSql);
         saveDatabase();
+    } else {
+        console.warn('[Database Warning] Could not locate schema.sql file across search paths');
     }
 
     console.log(`[Database] Initialized Wasm SQLite database at: ${dbPath}`);

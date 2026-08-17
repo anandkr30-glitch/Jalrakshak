@@ -19,9 +19,14 @@ async function startServer() {
     // Initialize Wasm SQLite Database
     await initDatabaseAsync();
 
-    const regionCount = db.prepare('SELECT count(*) as count FROM regions').get() as any;
-    if (!regionCount || regionCount.count === 0) {
-        console.log('[Server Startup] Database empty. Seeding initial data...');
+    try {
+        const regionCount = db.prepare('SELECT count(*) as count FROM regions').get() as any;
+        if (!regionCount || regionCount.count === 0) {
+            console.log('[Server Startup] Database empty. Seeding initial data...');
+            await seed();
+        }
+    } catch (err) {
+        console.log('[Server Startup] Tables missing. Auto-seeding initial database schema & data...');
         await seed();
     }
 
